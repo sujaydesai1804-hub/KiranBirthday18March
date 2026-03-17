@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kiran 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base & Dark Background */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            /* Deep Midnight Gradient */
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0c0a09, #171717);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #f1f5f9; 
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* The Box is removed! Just keeping layout spacing */
+        .content-wrapper {
+            padding: 20px;
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            z-index: 2;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem; /* Made slightly larger since there is no box restricting it */
+            margin: 0;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4, #fad0c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 154, 158, 0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.3rem;
+            margin-top: 15px;
+            line-height: 1.6;
+            font-weight: 300;
+            color: #e2e8f0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Added slight shadow to text to ensure it's readable over stars */
+        }
+
+        /* Interactive Buttons */
+        .btn-magic {
+            margin-top: 40px;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(45deg, #ff9a9e 0%, #a18cd1 99%, #a18cd1 100%);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(161, 140, 209, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-magic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(161, 140, 209, 0.6);
+        }
+
+        /* Fade out class for the button */
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            color: #f1f5f9;
+        }
+
+        /* Polaroid Photos Container - Initially Hidden */
+        .polaroid-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            /* Hidden state */
+            opacity: 0; 
+            transform: scale(0.5);
+            /* Bouncy zoom in transition */
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Revealed State for the photos */
+        .polaroid-container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .polaroid {
+            position: absolute;
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.5);
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 150px;
+            border-radius: 4px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            background: #eee;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) !important;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+            z-index: 20;
+        }
+
+        .p1 { top: 15%; left: 10%; animation: drift 10s ease-in-out infinite alternate; --rot: -10deg; transform: rotate(-10deg); }
+        .p2 { top: 60%; left: 15%; animation: drift 12s ease-in-out infinite alternate-reverse; --rot: 15deg; transform: rotate(15deg); }
+        .p3 { top: 20%; right: 10%; animation: drift 11s ease-in-out infinite alternate; --rot: 12deg; transform: rotate(12deg); }
+        .p4 { top: 65%; right: 15%; animation: drift 13s ease-in-out infinite alternate-reverse; --rot: -8deg; transform: rotate(-8deg); }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(var(--rot)); }
+            100% { transform: translateY(-30px) rotate(var(--rot)); }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 8s linear infinite;
+            z-index: 0;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="TumsekiranBday.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <div class="polaroid-container" id="photoContainer">
+        <div class="polaroid p1"><img src="1.jpeg" alt="Memory 1"></div>
+        <div class="polaroid p2"><img src="2.jpeg" alt="Memory 2"></div>
+        <div class="polaroid p3"><img src="3.jpeg" alt="Memory 3"></div>
+        <div class="polaroid p4"><img src="4.jpeg" alt="Memory 4"></div>
+    </div>
+
+    <section class="hero">
+        <div class="content-wrapper">
+            <h1>Happy Birthday Kiran 🎉</h1>
+            <p class="subtitle">May your day be as beautiful, radiant, and magical as the light you bring into this world. Here's to a year filled with love and endless joy.</p>
+            <button class="btn-magic" id="magicBtn" onclick="triggerMagic()">Tap for Magic ✨</button>
+        </div>
+    </section>
+
+    <script>
+        // Music Controller
+        const music = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerText = "🔇";
+            } else {
+                music.play().catch(e => console.log("Audio play failed due to browser policy."));
+                musicBtn.innerText = "🎵";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Magic Blast Effect
+        function triggerMagic() {
+            if (!isPlaying) toggleMusic();
+
+            for(let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 40);
+            }
+
+            document.getElementById("photoContainer").classList.add("show");
+            document.getElementById("magicBtn").classList.add("fade-out");
+        }
+
+        function createHeart() {
+            const el = document.createElement("div");
+            el.classList.add("floating-element");
+            
+            // Emojis for Dark Aesthetic
+            const elements = ["🌌", "✨", "💜", "🌸", "🎈", "⭐", "🌙"];
+            el.innerText = elements[Math.floor(Math.random() * elements.length)];
+            
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.fontSize = (Math.random() * 20 + 10) + "px";
+            el.style.animationDuration = (Math.random() * 5 + 3) + "s";
+            
+            document.body.appendChild(el);
+            
+            setTimeout(() => {
+                el.remove();
+            }, 8000);
+        }
+
+        // Keep a slow ambient generation going in the background
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
